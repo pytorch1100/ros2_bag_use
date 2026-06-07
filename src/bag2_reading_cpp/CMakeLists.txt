@@ -9,6 +9,22 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rosbag2_transport REQUIRED)
+find_package(sensor_msgs REQUIRED)
+
+add_executable(simple_bag_reader src/simple_bag_reader.cpp) # src/*.cpp
+ament_target_dependencies(simple_bag_reader sensor_msgs rosbag2_transport)
+target_link_libraries(simple_bag_reader 
+  rclcpp::rclcpp
+  # sensor_msgs::sensor_msgs__rosidl_generator_cpp
+  # sensor_msgs::sensor_msgs__rosidl_typesupport_cpp
+  #sensor_msgs::sensor_msgs
+  #${sensor_msgs_LIBRARIES}
+) 
+
+install(TARGETS
+  simple_bag_reader 
+  DESTINATION lib/${PROJECT_NAME}) 
+
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
@@ -21,13 +37,5 @@ if(BUILD_TESTING)
   set(ament_cmake_cpplint_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()
 endif()
-
-add_executable(simple_bag_reader src/simple_bag_reader.cpp) # src/*.cpp
-target_link_libraries(simple_bag_reader 
-  rclcpp::rclcpp) 
-
-install(TARGETS
-  simple_bag_reader 
-  DESTINATION lib/${PROJECT_NAME}) 
 
 ament_package()
